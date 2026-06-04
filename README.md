@@ -17,26 +17,14 @@ A modular, lightweight CLI tool written in Python designed to perform network di
 This tool avoids bulky framework dependencies, utilizing native system-level socket bindings and low-level subprocess structures to analyze network states.
 
 
-
 ```mermaid
-
 graph TD
-
-&#x20;   A\[User Input: IP or Domain] --> B\[DNS Resolution]
-
-&#x20;   B --> C{Phase 1: ICMP Ping Sweep}
-
-&#x20;   C -->|Host Alive| D\[Phase 2: Targeted TCP Port Scan]
-
-&#x20;   C -->|No Response| D
-
-&#x20;   D --> E{Port Status Connection}
-
-&#x20;   E -->|Open| F\[Socket Banner Grabbing]
-
-&#x20;   E -->|Closed/Filtered| G\[Skip]
-
-&#x20;   F --> H\[Compile Live Console Security Report]
-
-&#x20;   G --> H
-
+    A[User Input: IP or Domain] --> B[DNS Resolution]
+    B --> C{Phase 1: ICMP Ping Sweep}
+    C -->|Host Alive| D[Phase 2: Targeted TCP Port Scan]
+    C -->|No Response| D
+    D --> E{Port Status Connection}
+    E -->|Open| F[Socket Banner Grabbing]
+    E -->|Closed/Filtered| G[Skip]
+    F --> H[Compile Live Console Security Report]
+    G --> H
